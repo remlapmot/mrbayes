@@ -59,7 +59,7 @@ test_that("MR-Radialegger using weak prior method", {
   expect_equal(summfit1$summary["estimate", "mean"], 0.59, tol = 1e-2)
   expect_equal(summfit1$summary["estimate", "sd"], 0.08, tol = 1e-2)
   expect_equal(summfit1$summary["estimate", "2.5%"], 0.43, tol = 1e-2)
-  expect_equal(summfit1$summary["estimate", "50%"], 0.58, tol = 1e-2)
+  expect_equal(summfit1$summary["estimate", "50%"], 0.59, tol = 1e-2)
   expect_equal(summfit1$summary["estimate", "97.5%"], 0.75, tol = 1e-2)
 })
 

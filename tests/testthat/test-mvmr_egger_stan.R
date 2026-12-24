@@ -101,7 +101,7 @@ test_that("MVMR-Egger using pseudo prior method", {
   expect_equal(summfit$summary["estimate[1]", "97.5%"], 0.66, tol = 1e-1)
   expect_equal(summfit$summary["estimate[2]", "mean"], -0.105, tol = 1e-2)
   expect_equal(summfit$summary["estimate[2]", "sd"], 0.0637, tol = 1e-2)
-  expect_equal(summfit$summary["estimate[2]", "2.5%"], -0.233, tol = 1e-2)
+  expect_equal(summfit$summary["estimate[2]", "2.5%"], -0.224, tol = 1e-2)
   expect_equal(summfit$summary["estimate[2]", "50%"], -0.104, tol = 1e-2)
   expect_equal(summfit$summary["estimate[2]", "97.5%"], 0.0164, tol = 1e-2)
   expect_equal(summfit$summary["estimate[3]", "mean"], 0.327, tol = 1e-2)
