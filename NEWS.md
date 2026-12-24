@@ -1,3 +1,7 @@
+# mrbayes (development version)
+
+* Results from the Stan functions may differ slightly after upgrading **rstan** from 2.32.7 to 2.39.1, even with the same `seed`, because Stan now uses a different random number generator. The expected values in two Stan tests have been corrected accordingly.
+
 # mrbayes 0.5.3
 
 * The minimum version of R is now 4.3.0. This is required by the **distributional** package (a transitive dependency via **rstan** → **loo** → **posterior**), which uses `chooseOpsMethod()` (introduced in R 4.3.0).
