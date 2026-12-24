@@ -231,7 +231,7 @@ jobs:
           Write-Output "--- ~/.R/Makevars.win ---"
           Get-Content "$HOME\.R\Makevars.win"
 
-      - name: Get R library path (macOS)
+      - name: Get R library path and package versions (macOS)
         if: runner.os == 'macOS'
         id: r-libpath-macos
         shell: bash
@@ -239,6 +239,10 @@ jobs:
           LIBPATH=$(Rscript -e 'cat(.libPaths()[1])')
           echo "Detected R library path: $LIBPATH"
           echo "libpath=$LIBPATH" >> $GITHUB_OUTPUT
+          # Used in the cache key below so that new package releases invalidate the cache
+          VERSIONS=$(Rscript -e 'cat(sapply(c("rstan", "StanHeaders", "rjags"), function(p) as.character(packageVersion(p))), sep = "-")')
+          echo "Detected rstan-StanHeaders-rjags versions: $VERSIONS"
+          echo "versions=$VERSIONS" >> $GITHUB_OUTPUT
 
       - name: Cache rstan and rjags (macOS)
         if: runner.os == 'macOS'
@@ -249,7 +253,7 @@ jobs:
             ${{ steps.r-libpath-macos.outputs.libpath }}/rstan
             ${{ steps.r-libpath-macos.outputs.libpath }}/rjags
             ${{ steps.r-libpath-macos.outputs.libpath }}/StanHeaders
-          key: rstan-rjags-${{ matrix.config.os }}-R-${{ matrix.config.r }}-v2
+          key: rstan-rjags-${{ matrix.config.os }}-R-${{ matrix.config.r }}-${{ steps.r-libpath-macos.outputs.versions }}
 
       - name: Install rstan and rjags from source on macOS
         if: runner.os == 'macOS' && steps.cache-rstan-rjags.outputs.cache-hit != 'true'
